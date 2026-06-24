@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JustBuy | Feedback</title>
+    <link rel="icon" type="image/png" href="logo1.png">
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#f4f6f8;
+        }
+
+        /* Navbar */
+        .navbar{
+            background:#1b5e37;
+            color:white;
+            padding:15px 40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin-left:20px;
+            font-weight:bold;
+        }
+
+        /* Feedback box */
+        .feedback-container{
+            max-width:700px;
+            margin:50px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            color:#1b5e37;
+            margin-bottom:10px;
+        }
+
+        .rating{
+            display:flex;
+            gap:10px;
+            margin:15px 0;
+        }
+
+        .rating input{
+            display:none;
+        }
+
+        .rating label{
+            font-size:30px;
+            cursor:pointer;
+            color:#ccc;
+        }
+
+        .rating input:checked ~ label{
+            color:gold;
+        }
+
+        form input, form textarea, form select{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        form button{
+            background:#1b5e37;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:5px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        form button:hover{
+            background:#144a2b;
+        }
+
+        footer{
+            text-align:center;
+            padding:15px;
+            background:#1b5e37;
+            color:white;
+            margin-top:40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+    <div><strong>JustBuy</strong></div>
+    <div>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="support.html">Support</a>
+        <a href="feedback.html">Feedback</a>
+    </div>
+</div>
+
+<!-- Feedback Section -->
+<div class="feedback-container">
+    <h2>We Value Your Feedback 💬</h2>
+    <p>Please share your experience with JustBuy</p>
+
+    <form onsubmit="alert('Thank you for your feedback!'); return false;">
+
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+
+        <select required>
+            <option value="">How was your experience?</option>
+            <option>Excellent</option>
+            <option>Good</option>
+            <option>Average</option>
+            <option>Poor</option>
+        </select>
+
+        <textarea rows="4" placeholder="Your feedback..." required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</div>
+
+<footer>
+    © 2026 JustBuy Grocery Store
+</footer>
+
+</body>
+</html>

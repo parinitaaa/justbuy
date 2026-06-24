@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="logo1.png" type="image/png">
+<meta charset="UTF-8">
+<title>JustBuy</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f4f6f8}
+
+/* NAVBAR */
+.navbar{
+ display:flex;align-items:center;gap:15px;
+ padding:15px 20px;background:#1b5e37;color:white;
+ position:sticky;top:0;z-index:1000;
+}
+.logo{font-size:22px;font-weight:bold}
+.search{
+ flex:1;padding:14px;border-radius:10px;
+ border:none;font-size:16px
+}
+.nav-right{
+ display:flex;align-items:center;gap:10px;
+}
+.nav-btn{
+ background:#144a2b;color:white;border:none;
+ border-radius:8px;padding:8px 12px;
+ cursor:pointer;font-weight:bold;
+ transition:all 0.3s;
+}
+.nav-btn:hover{background:#1b5e37;}
+.cart-btn{cursor:pointer;font-size:22px}
+
+/* CATEGORIES */
+.top-categories{
+ display:flex;gap:15px;padding:15px;background:white;
+ position:sticky;top:70px;z-index:900;
+ overflow-x:auto;border-bottom:1px solid #eee
+}
+.top-categories::-webkit-scrollbar{display:none}
+.cat{
+ min-width:120px;text-align:center;padding:12px;
+ border-radius:12px;background:#f4f6f8;
+ font-weight:bold;cursor:pointer
+}
+.cat.active{background:#1b5e37;color:white}
+
+/* PRODUCTS */
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+ gap:20px;padding:20px
+}
+.card{
+ background:white;border-radius:15px;padding:15px;
+ box-shadow:0 4px 10px rgba(0,0,0,.08);
+ display:flex;flex-direction:column
+}
+.card img{height:140px;object-fit:contain}
+.card h4{margin:10px 0 5px}
+.card p{margin:0;color:gray}
+
+/* ADD / QTY */
+.add-btn,.qty-box{
+ margin-top:auto;
+ background:#1b5e37;color:white;
+ border:none;border-radius:8px;
+ font-weight:bold;cursor:pointer;
+ padding:10px;text-align:center
+}
+.qty-box{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:6px
+}
+.qty-box button{
+ background:white;color:#1b5e37;
+ border:none;font-size:18px;
+ font-weight:bold;cursor:pointer;
+ width:32px;border-radius:5px
+}
+
+/* CART */
+.cart{
+ position:fixed;top:0;right:-380px;width:350px;height:100%;
+ background:white;box-shadow:-4px 0 10px rgba(0,0,0,.2);
+ padding:15px;transition:.3s;z-index:2000;
+ display:flex;flex-direction:column
+}
+.cart.show{right:0}
+.cart-item{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:12px 0
+}
+.qty{
+ display:flex;gap:10px;align-items:center
+}
+.qty button{
+ padding:4px 10px;background:#1b5e37;color:white;
+ border:none;border-radius:5px;cursor:pointer
+}
+.empty{text-align:center;color:gray;margin-top:50px}
+
+.cart-footer{
+ margin-top:auto;border-top:1px solid #ddd;padding-top:10px
+}
+.checkout{
+ width:100%;padding:12px;margin-top:10px;
+ background:#1b5e37;color:white;
+ border:none;border-radius:8px;
+ font-size:16px;font-weight:bold;
+ cursor:pointer
+}
+
+/* OVERLAY */
+.overlay{
+ position:fixed;top:0;left:0;width:100%;height:100%;
+ background:rgba(0,0,0,.3);display:none;z-index:1500
+}
+.overlay.show{display:block}
+
+/* FOOTER */
+.footer{
+ background:#1b5e37;color:white;padding:20px 15px;
+ font-size:14px;margin-top:30px;
+}
+.footer a{color:white;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer-content{
+ display:flex;flex-wrap:wrap;gap:20px;
+ justify-content:space-between;
+}
+.footer-bottom{
+ text-align:center;margin-top:15px;
+ border-top:1px solid rgba(255,255,255,0.3);
+ padding-top:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+ <div class="logo">JustBuy</div>
+ <input class="search" placeholder="Search products..." oninput="dynamicFilter()">
+ <div class="nav-right">
+   <button class="nav-btn" onclick="profileClick()">👤 Profile</button>
+   <button class="nav-btn" id="authBtn" onclick="toggleAuth()">Login</button>
+   <span class="cart-btn" onclick="toggleCart()">🛒</span>
+ </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="top-categories">
+ <div class="cat active" onclick="setCategory('All',this)">All</div>
+ <div class="cat" onclick="setCategory('Fruits',this)">🍎 Fruits</div>
+ <div class="cat" onclick="setCategory('Vegetables',this)">🥦 Vegetables</div>
+ <div class="cat" onclick="setCategory('Dairy',this)">🥛 Dairy</div>
+ <div class="cat" onclick="setCategory('Beverages',this)">🥤Beverages</div>
+ <div class="cat" onclick="setCategory('baby',this)">👶🏻 Baby</div>
+ <div class="cat" onclick="setCategory('Bread',this)">🍞 Bread</div>
+ <div class="cat" onclick="setCategory('Snacks',this)">🍟 Snacks</div>
+ <div class="cat" onclick="setCategory('Toiletries',this)">🧴 Toiletries </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products" id="products"></div>
+
+<!-- OVERLAY -->
+<div class="overlay" onclick="closeCart()"></div>
+
+<!-- CART -->
+<div class="cart" id="cart">
+ <h3>Your Cart</h3>
+ <div id="cartItems"></div>
+ <div class="cart-footer">
+  <h4 id="cartTotal">Total: ₹0</h4>
+  <button class="checkout" onclick="checkout()">Checkout</button>
+ </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+ <div class="footer-content">
+   <div>
+     <h4>Contact Us</h4>
+     <p>Email: support@justbuy.com</p>
+     <p>Phone: +91 90000 00000</p>
+   </div>
+   <div>
+     <h4>Quick Links</h4>
+     <p><a href="index1.html">Home</a></p>
+     <p><a href="#">About</a></p>
+     <p><a href="#">FAQ</a></p>
+   </div>
+   <div>
+     <h4>Follow Us</h4>
+     <p>Instagram | Twitter | Facebook</p>
+   </div>
+ </div>
+ <div class="footer-bottom">
+   &copy; 2026 JustBuy. All rights reserved.
+ </div>
+</footer>
+
+<script>
+let selectedCategory="All";
+let cart={};
+let loggedIn = JSON.parse(localStorage.getItem("loggedIn")) || false;
+document.getElementById("authBtn").innerText = loggedIn ? "Logout" : "Login";
+
+
+const products=[
+ // 🍎 Fruits
+ {id:1,name:"Apple",price:80,category:"Fruits",image:"apple.jpg"},
+ {id:2,name:"Banana",price:60,category:"Fruits",image:"banana.jpg"},
+ {id:3,name:"Grapes",price:90,category:"Fruits",image:"grapes.jpg"},
+ {id:4,name:"Strawberry",price:120,category:"Fruits",image:"strawberry.jpg"},
+ {id:5,name:"Mango",price:150,category:"Fruits",image:"mango.jpg"},
+
+ // 🥦 Vegetables
+ {id:6,name:"Tomato",price:40,category:"Vegetables",image:"tomato.jpg"},
+ {id:7,name:"Potato",price:45,category:"Vegetables",image:"potato.jpg"},
+ {id:8,name:"Onion",price:50,category:"Vegetables",image:"onion.jpg"},
+ {id:9,name:"Carrot",price:60,category:"Vegetables",image:"carrot.jpg"},
+ {id:10,name:"Cucumber",price:30,category:"Vegetables",image:"cucumber.jpg"},
+ {id:11,name:"Spinach",price:25,category:"Vegetables",image:"spinach.jpg"},
+ {id:12,name:"Cabbage",price:35,category:"Vegetables",image:"cabbage.jpg"},
+ {id:13,name:"Cauliflower",price:55,category:"Vegetables",image:"cauli.jpg"},
+ {id:14,name:"Peas",price:90,category:"Vegetables",image:"peas.jpg"},
+ {id:15,name:"Okra",price:45,category:"Vegetables",image:"okra.jpg"},
+ {id:16,name:"Sweet Potato",price:50,category:"Vegetables",image:"sweetpotato.jpg"},
+ {id:17,name:"Aubergine",price:70,category:"Vegetables",image:"aubergine.jpg"},
+ {id:18,name:"Pudina",price:20,category:"Vegetables",image:"pudina.jpg"},
+ {id:19,name:"Coriander",price:15,category:"Vegetables",image:"coriander.jpg"},
+ {id:20,name:"Ginger",price:35,category:"Vegetables",image:"ginger.jpg"},
+
+ // 🥛 Dairy
+ {id:21,name:"Milk",price:32,category:"Dairy",image:"milk.jpg"},
+ {id:22,name:"Curd",price:30,category:"Dairy",image:"curd.jpeg"},
+ {id:23,name:"Butter",price:100,category:"Dairy",image:"butter.jpg"},
+ {id:24,name:"Cheese",price:120,category:"Dairy",image:"cheese.jpg"},
+ {id:25,name:"Paneer",price:250,category:"Dairy",image:"paneer.jpg"},
+ {id:26,name:"Ghee",price:600,category:"Dairy",image:"ghee.jpg"},
+];
+
+function renderProducts(list){
+ const box=document.getElementById("products");
+ box.innerHTML="";
+ if(list.length===0){
+  box.innerHTML="<p style='grid-column:1/-1;text-align:center'>No results found</p>";
+  return;
+ }
+ list.forEach(p=>{
+  const qty=cart[p.id]||0;
+  box.innerHTML+=`
+  <div class="card">
+   <img src="${p.image}">
+   <h4>${p.name}</h4>
+   <p>₹${p.price}</p>
+
+   ${qty===0
+    ? `<button class="add-btn" onclick="addToCart(${p.id})">ADD</button>`
+    : `<div class="qty-box">
+        <button onclick="changeQty(${p.id},-1)">−</button>
+        <span>${qty}</span>
+        <button onclick="changeQty(${p.id},1)">+</button>
+       </div>`}
+  </div>`;
+ });
+}
+
+function dynamicFilter(){
+ const q=document.querySelector(".search").value.toLowerCase();
+ renderProducts(products.filter(p=>
+  (selectedCategory==="All"||p.category===selectedCategory) &&
+  p.name.toLowerCase().includes(q)
+ ));
+}
+
+function setCategory(cat,el){
+ selectedCategory=cat;
+ document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));
+ el.classList.add("active");
+ dynamicFilter();
+}
+
+function toggleCart(){
+ document.getElementById("cart").classList.toggle("show");
+ document.querySelector(".overlay").classList.toggle("show");
+ renderCart();
+}
+function closeCart(){
+ document.getElementById("cart").classList.remove("show");
+ document.querySelector(".overlay").classList.remove("show");
+}
+
+function addToCart(id){
+ cart[id]=(cart[id]||0)+1;
+ renderProducts(products);
+ renderCart();
+}
+
+function changeQty(id,delta){
+ cart[id]+=delta;
+ if(cart[id]<=0) delete cart[id];
+ renderProducts(products);
+ renderCart();
+}
+
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ const totalBox=document.getElementById("cartTotal");
+ box.innerHTML="";
+ let total=0;
+
+ if(Object.keys(cart).length===0){
+  box.innerHTML="<p class='empty'>Cart is empty</p>";
+  totalBox.innerText="Total: ₹0";
+  return;
+ }
+
+ for(let id in cart){
+  const p=products.find(x=>x.id==id);
+  total+=p.price*cart[id];
+  box.innerHTML+=`
+  <div class="cart-item">
+   <span>${p.name}</span>
+   <div class="qty">
+    <button onclick="changeQty(${id},-1)">−</button>
+    <span>${cart[id]}</span>
+    <button onclick="changeQty(${id},1)">+</button>
+   </div>
+  </div>`;
+ }
+ totalBox.innerText="Total: ₹"+total;
+}
+
+function checkout(){
+    const cartData = {};
+    for(let id in cart){
+        const p = products.find(x => x.id==id);
+        cartData[id] = {...p, qty: cart[id]};
+    }
+    localStorage.setItem("cartData", JSON.stringify(cartData));
+    window.location.href = "payment.html";
+}
+
+// LOGIN / LOGOUT
+function toggleAuth(){
+    loggedIn = !loggedIn;
+    localStorage.setItem("loggedIn", loggedIn);
+    document.getElementById("authBtn").innerText = loggedIn ? "Logout" : "Login";
+    alert(loggedIn ? "Logged in successfully!" : "Logged out!");
+}
+
+function profileClick(){
+    if(!loggedIn){
+        alert("Please login first to view profile.");
+    } else {
+        window.location.href = "profile1.html";
+    }
+}
+
+
+renderProducts(products);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JustBuy | Profile</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f4f6f8}
+
+/* NAVBAR */
+.navbar{
+ display:flex;align-items:center;gap:15px;
+ padding:15px 20px;background:#1b5e37;color:white;
+ position:sticky;top:0;z-index:1000;
+}
+.logo{font-size:22px;font-weight:bold}
+.nav-right{
+ display:flex;align-items:center;gap:10px;
+}
+.nav-btn{
+ background:#144a2b;color:white;border:none;
+ border-radius:8px;padding:8px 12px;
+ cursor:pointer;font-weight:bold;
+ transition:all 0.3s;
+}
+.nav-btn:hover{background:#1b5e37;}
+
+/* CONTAINER */
+.container{
+ max-width:600px;
+ margin:30px auto;
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 4px 10px rgba(0,0,0,.1)
+}
+.container h2{text-align:center;margin-bottom:20px}
+.profile-info p{
+ margin:10px 0;font-size:16px
+}
+.logout-btn{
+ display:block;width:100%;padding:12px;margin-top:20px;
+ background:#1b5e37;color:white;
+ border:none;border-radius:8px;
+ font-size:16px;font-weight:bold;
+ cursor:pointer;
+}
+.logout-btn:hover{background:#144a2b}
+
+/* FOOTER */
+.footer{
+ background:#1b5e37;color:white;padding:20px 15px;
+ font-size:14px;margin-top:30px;
+}
+.footer a{color:white;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer-content{
+ display:flex;flex-wrap:wrap;gap:20px;
+ justify-content:space-between;
+}
+.footer-bottom{
+ text-align:center;margin-top:15px;
+ border-top:1px solid rgba(255,255,255,0.3);
+ padding-top:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+ <div class="logo">JustBuy</div>
+ <div class="nav-right">
+   <button class="nav-btn" onclick="window.location.href='index1.html'">Home</button>
+   <button class="nav-btn" id="authBtn" onclick="toggleAuth()">Logout</button>
+ </div>
+</div>
+
+<div class="container">
+ <h2>Profile</h2>
+ <div class="profile-info" id="profileInfo"></div>
+ <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+ <div class="footer-content">
+   <div>
+     <h4>Contact Us</h4>
+     <p>Email: support@justbuy.com</p>
+     <p>Phone: +91 90000 00000</p>
+   </div>
+   <div>
+     <h4>Quick Links</h4>
+     <p><a href="index1.html">Home</a></p>
+     <p><a href="#">About</a></p>
+     <p><a href="#">FAQ</a></p>
+   </div>
+   <div>
+     <h4>Follow Us</h4>
+     <p>Instagram | Twitter | Facebook</p>
+   </div>
+ </div>
+ <div class="footer-bottom">
+   &copy; 2026 JustBuy. All rights reserved.
+ </div>
+</footer>
+
+<script>
+// Check login status
+let loggedIn = JSON.parse(localStorage.getItem("loggedIn")) || false;
+
+function toggleAuth(){
+ loggedIn = !loggedIn;
+ localStorage.setItem("loggedIn", loggedIn);
+ document.getElementById("authBtn").innerText = loggedIn ? "Logout" : "Login";
+ if(!loggedIn) window.location.href="index1.html";
+}
+
+// Logout function
+function logout(){
+ loggedIn = false;
+ localStorage.setItem("loggedIn", loggedIn);
+ alert("Logged out successfully!");
+ window.location.href="index1.html";
+}
+
+// Redirect if not logged in
+if(!loggedIn){
+ alert("Please login first to view profile.");
+ window.location.href="index1.html";
+}else{
+ // Show profile info
+ const profileBox = document.getElementById("profileInfo");
+ profileBox.innerHTML = `
+   <p><b>Name:</b> Kusuma B</p>
+   <p><b>Email:</b> kusuma@example.com</p>
+   <p><b>Phone:</b> 9XXXXXXXXX</p>
+   <p><b>Address:</b> Bangalore, Karnataka</p>
+ `;
+}
+</script>
+
+</body>
+</html>

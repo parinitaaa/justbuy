@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Event Registration Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h3 {
+            color: #333;
+        }
+
+        input, select, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .participant {
+            margin: 5px 0;
+            padding: 5px;
+            background-color: #e2e2e2;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h3>Student Event Registration</h3>
+
+    <input type="text" id="studentName" placeholder="Enter your name">
+    <input type="number" id="studentAge" placeholder="Enter your age">
+    <select id="eventSelect">
+        <option value="Coding Challenge">Coding Challenge</option>
+        <option value="Quiz Competition">Quiz Competition</option>
+    </select>
+    <button id="registerBtn">Register</button>
+    
+    <p id="feedback"></p>
+
+    <h4>Registered Participants:</h4>
+    <div id="participantList"></div>
+
+    <script>
+        // Variables and constants
+        const maxParticipants = 5;
+        let registeredCount = 0;
+        let participants = [];
+
+        // DOM Access
+        const nameInput = document.getElementById("studentName");
+        const ageInput = document.getElementById("studentAge");
+        const eventSelect = document.getElementById("eventSelect");
+        const registerBtn = document.getElementById("registerBtn");
+        const feedback = document.getElementById("feedback");
+        const participantList = document.getElementById("participantList");
+
+        // Function to register a student
+        function registerStudent(name, age, event) {
+            // Conditions and data type checking
+            if(name === "" || isNaN(age)) {
+                return "Please enter valid name and age.";
+            }
+            if(age < 12) {
+                return "Sorry, you are too young for this event.";
+            }
+            if(registeredCount >= maxParticipants) {
+                return "Sorry, the event is full.";
+            }
+
+            // Object creation
+            const student = {
+                name: name,
+                age: age,
+                event: event
+            };
+
+            // Add to array
+            participants.push(student);
+            registeredCount++; // Operator usage
+
+            // Return success message
+            return `Congrats ${name}! You are registered for ${event}.`;
+        }
+
+        // Function to display participants
+        function displayParticipants() {
+            participantList.innerHTML = ""; // Clear current list
+
+            // Loop through array
+            participants.forEach((student, index) => {
+                // DOM manipulation
+                const div = document.createElement("div");
+                div.classList.add("participant");
+                div.textContent = `${index + 1}. ${student.name} (${student.age}) - ${student.event}`;
+                participantList.appendChild(div);
+            });
+        }
+
+        // Event listener for button click
+        registerBtn.addEventListener("click", function() {
+            const name = nameInput.value.trim();
+            const age = parseInt(ageInput.value);
+            const event = eventSelect.value;
+
+            // Call registration function
+            feedback.textContent = registerStudent(name, age, event);
+
+            // Update participants list
+            displayParticipants();
+
+            // Reset input fields
+            nameInput.value = "";
+            ageInput.value = "";
+        });
+    </script>
+</body>
+</html>

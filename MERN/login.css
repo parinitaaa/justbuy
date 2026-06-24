@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* Animated Background WITH IMAGE */
+body {
+    height: 100vh;
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.45),
+            rgba(0,0,0,0.45)
+        ),
+        url("logo1.png") center/cover no-repeat;
+    animation: bgMove 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Wrapper animation */
+.login-wrapper {
+    animation: fadeSlide 1.2s ease;
+}
+
+/* Glass Login Card */
+.login-container {
+    width: 380px;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    text-align: center;
+}
+
+/* Title */
+.login-container h2 {
+    color: #fff;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #ecf0f1;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Tabs */
+.tab-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.tab {
+    width: 48%;
+    padding: 10px;
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.tab:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+.tab.active {
+    background: #fff;
+    color: #27ae60;
+}
+
+/* Forms */
+.form-card {
+    display: none;
+    animation: slideUp 0.8s ease;
+}
+
+.form-card:target {
+    display: block;
+}
+
+form input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Input focus glow */
+form input:focus {
+    box-shadow: 0 0 8px rgba(46,204,113,0.8);
+}
+
+/* Button */
+input[type=submit] {
+    background: #2ecc71;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type=submit]:hover {
+    background: #27ae60;
+    transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes bgMove {
+    0% { background-position: center; }
+    50% { background-position: center; }
+    100% { background-position: center; }
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

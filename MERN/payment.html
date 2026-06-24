@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JustBuy | Payment</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f4f6f8}
+
+/* HEADER */
+.header{
+ background:#1b5e37;color:white;
+ padding:15px;font-size:22px;
+ font-weight:bold;text-align:center
+}
+
+/* CONTAINER */
+.container{
+ max-width:600px;
+ margin:30px auto;
+ background:white;
+ padding:20px;
+ border-radius:15px;
+ box-shadow:0 4px 10px rgba(0,0,0,.1)
+}
+
+.section{margin-bottom:25px}
+.section h3{
+ margin-bottom:10px;
+ border-bottom:1px solid #ddd;
+ padding-bottom:5px
+}
+
+/* ADDRESS */
+.address{
+ background:#f4f6f8;
+ padding:12px;border-radius:10px
+}
+
+/* PAYMENT OPTIONS */
+.option{
+ display:flex;align-items:center;
+ gap:10px;margin:10px 0
+}
+.option input{accent-color:#1b5e37}
+
+/* CARD */
+.card-input{
+ display:none;margin-top:10px
+}
+.card-input input{
+ width:100%;padding:10px;margin:6px 0;
+ border-radius:8px;border:1px solid #ccc
+}
+
+/* SUMMARY */
+.summary{
+ background:#f9f9f9;
+ padding:12px;border-radius:10px
+}
+.summary p{
+ display:flex;justify-content:space-between;
+ margin:6px 0
+}
+.total{
+ font-size:18px;font-weight:bold
+}
+
+/* BUTTON */
+.btn{
+ width:100%;padding:14px;
+ background:#1b5e37;color:white;
+ border:none;border-radius:10px;
+ font-size:18px;cursor:pointer
+}
+.btn:hover{background:#144a2b}
+</style>
+</head>
+
+<body>
+
+<div class="header">Payment</div>
+
+<div class="container">
+
+ <!-- ADDRESS -->
+ <div class="section">
+  <h3>Delivery Address</h3>
+  <div class="address">
+   <p><b>Kusuma B</b></p>
+   <p>Bangalore, Karnataka</p>
+   <p>Phone: 9XXXXXXXXX</p>
+  </div>
+ </div>
+
+ <!-- ORDER SUMMARY -->
+ <div class="section">
+  <h3>Order Summary</h3>
+  <div class="summary" id="orderSummary"></div>
+ </div>
+
+ <!-- PAYMENT -->
+ <div class="section">
+  <h3>Payment Method</h3>
+
+  <div class="option">
+   <input type="radio" name="pay" checked onclick="showCard(false)">
+   <label>💰 Cash on Delivery</label>
+  </div>
+
+  <div class="option">
+   <input type="radio" name="pay" onclick="showCard(false)">
+   <label>📱 UPI (Google Pay / PhonePe)</label>
+  </div>
+
+  <div class="option">
+   <input type="radio" name="pay" onclick="showCard(true)">
+   <label>💳 Credit / Debit Card</label>
+  </div>
+
+  <div class="card-input" id="cardBox">
+   <input placeholder="Card Number">
+   <input placeholder="Expiry (MM/YY)">
+   <input placeholder="CVV">
+  </div>
+ </div>
+
+ <button class="btn" onclick="placeOrder()">Place Order</button>
+
+</div>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cartData")) || {};
+const summaryBox = document.getElementById("orderSummary");
+
+let total = 0;
+
+if(Object.keys(cart).length === 0){
+ summaryBox.innerHTML = "<p>Your cart is empty</p>";
+}else{
+ for(let id in cart){
+  const item = cart[id];
+  const price = item.price * item.qty;
+  total += price;
+
+  summaryBox.innerHTML += `
+   <p>
+    <span>${item.name} × ${item.qty}</span>
+    <span>₹${price}</span>
+   </p>
+  `;
+ }
+
+ summaryBox.innerHTML += `
+  <hr>
+  <p class="total">
+   <span>Total</span>
+   <span>₹${total}</span>
+  </p>
+ `;
+}
+
+function showCard(show){
+ document.getElementById("cardBox").style.display =
+ show ? "block" : "none";
+}
+
+function placeOrder(){
+ alert("✅ Order placed successfully!\nAmount Paid: ₹"+total);
+ localStorage.removeItem("cartData");
+ window.location.href = "index1.html";
+}
+</script>
+
+</body>
+</html>
