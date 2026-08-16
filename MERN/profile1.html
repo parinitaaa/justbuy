@@ -107,35 +107,34 @@ body{margin:0;background:#f4f6f8}
 </footer>
 
 <script>
-// Check login status
-let loggedIn = JSON.parse(localStorage.getItem("loggedIn")) || false;
+// Check login status based on sessionActive
+let loggedIn = localStorage.getItem("sessionActive") === "true";
 
 function toggleAuth(){
- loggedIn = !loggedIn;
- localStorage.setItem("loggedIn", loggedIn);
- document.getElementById("authBtn").innerText = loggedIn ? "Logout" : "Login";
- if(!loggedIn) window.location.href="index1.html";
+ logout();
 }
 
 // Logout function
 function logout(){
- loggedIn = false;
- localStorage.setItem("loggedIn", loggedIn);
+ localStorage.removeItem("sessionActive");
  alert("Logged out successfully!");
- window.location.href="index1.html";
+ window.location.href="index.html";
 }
 
 // Redirect if not logged in
 if(!loggedIn){
  alert("Please login first to view profile.");
- window.location.href="index1.html";
+ window.location.href="index.html";
 }else{
- // Show profile info
+ // Show profile info dynamically from local storage
+ const userName = localStorage.getItem("userName") || "User";
+ const userEmail = localStorage.getItem("userEmail") || "N/A";
+ const userPhone = localStorage.getItem("userPhone") || "N/A";
  const profileBox = document.getElementById("profileInfo");
  profileBox.innerHTML = `
-   <p><b>Name:</b> Kusuma B</p>
-   <p><b>Email:</b> kusuma@example.com</p>
-   <p><b>Phone:</b> 9XXXXXXXXX</p>
+   <p><b>Name:</b> ${userName}</p>
+   <p><b>Email:</b> ${userEmail}</p>
+   <p><b>Phone:</b> ${userPhone}</p>
    <p><b>Address:</b> Bangalore, Karnataka</p>
  `;
 }

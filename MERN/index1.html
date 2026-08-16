@@ -140,6 +140,7 @@ body{margin:0;background:#f4f6f8}
 
 <!-- NAVBAR -->
 <div class="navbar">
+ <button class="nav-btn" onclick="window.location.href='home.html'" style="margin-right: 10px; font-size: 16px;">&larr; Back</button>
  <div class="logo">JustBuy</div>
  <input class="search" placeholder="Search products..." oninput="dynamicFilter()">
  <div class="nav-right">
@@ -205,7 +206,7 @@ body{margin:0;background:#f4f6f8}
 <script>
 let selectedCategory="All";
 let cart={};
-let loggedIn = JSON.parse(localStorage.getItem("loggedIn")) || false;
+let loggedIn = localStorage.getItem("sessionActive") === "true";
 document.getElementById("authBtn").innerText = loggedIn ? "Logout" : "Login";
 
 
@@ -241,6 +242,26 @@ const products=[
  {id:24,name:"Cheese",price:120,category:"Dairy",image:"cheese.jpg"},
  {id:25,name:"Paneer",price:250,category:"Dairy",image:"paneer.jpg"},
  {id:26,name:"Ghee",price:600,category:"Dairy",image:"ghee.jpg"},
+
+ // 🥤 Beverages
+ {id:27,name:"Orange Juice",price:90,category:"Beverages",image:"beverages.jpg"},
+ {id:28,name:"Cold Coffee",price:120,category:"Beverages",image:"beverages.jpg"},
+
+ // 👶🏻 baby
+ {id:29,name:"Baby Powder",price:150,category:"baby",image:"baby.jpg"},
+ {id:30,name:"Diapers (Pack of 10)",price:300,category:"baby",image:"baby.jpg"},
+
+ // 🍞 Bread
+ {id:31,name:"Whole Wheat Bread",price:40,category:"Bread",image:"grains.jpg"},
+ {id:32,name:"White Bread",price:35,category:"Bread",image:"grains.jpg"},
+
+ // 🍟 Snacks
+ {id:33,name:"Potato Chips",price:20,category:"Snacks",image:"snacks.jpg"},
+ {id:34,name:"Nachos",price:50,category:"Snacks",image:"snacks.jpg"},
+
+ // 🧴 Toiletries
+ {id:35,name:"Toothpaste",price:60,category:"Toiletries",image:"personal.jpg"},
+ {id:36,name:"Body Wash",price:180,category:"Toiletries",image:"personal.jpg"}
 ];
 
 function renderProducts(list){
@@ -347,10 +368,13 @@ function checkout(){
 
 // LOGIN / LOGOUT
 function toggleAuth(){
-    loggedIn = !loggedIn;
-    localStorage.setItem("loggedIn", loggedIn);
-    document.getElementById("authBtn").innerText = loggedIn ? "Logout" : "Login";
-    alert(loggedIn ? "Logged in successfully!" : "Logged out!");
+    if (loggedIn) {
+        localStorage.removeItem("sessionActive");
+        alert("Logged out successfully!");
+        window.location.href = "index.html";
+    } else {
+        window.location.href = "index.html";
+    }
 }
 
 function profileClick(){

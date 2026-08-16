@@ -127,11 +127,20 @@
     </div>
     <div class="nav-right nav-links" style="display:flex; align-items:center; gap:15px;">
         <a href="support.html">Support</a>
+        <a href="#" onclick="logoutUser(); return false;">Logout</a>
         <a href="profile1.html">
             <img src="profile.png" alt="Profile" class="profile-icon" style="width:35px; height:35px;">
         </a>
     </div>
 </div>
+
+<script>
+function logoutUser() {
+    localStorage.removeItem('sessionActive');
+    alert("Logged out successfully!");
+    window.location.href = 'index.html';
+}
+</script>
 
 
 
@@ -149,6 +158,37 @@
             <a href="index1.html" class="btn">Shop Now</a>
         </div>
     </div>
+
+    <!-- Address Section -->
+    <div style="text-align: center; margin: 30px auto; max-width: 800px; padding: 30px; background: white; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <h2 style="color: #1b5e37; margin-top: 0;">Delivery Address</h2>
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+            <input type="text" id="deliveryAddress" placeholder="Enter your full delivery address" style="flex: 1; min-width: 250px; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+            <button onclick="saveAddress()" style="padding: 12px 25px; background: #1b5e37; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; transition: background 0.3s;" onmouseover="this.style.background='#2ecc71'" onmouseout="this.style.background='#1b5e37'">Save Address</button>
+        </div>
+        <p id="addressSavedMsg" style="color: #2ecc71; font-weight: bold; display: none; margin-top: 15px;">Address saved successfully!</p>
+    </div>
+
+    <script>
+    function saveAddress() {
+        const address = document.getElementById('deliveryAddress').value;
+        if(address.trim() !== '') {
+            localStorage.setItem('userAddress', address);
+            document.getElementById('addressSavedMsg').style.display = 'block';
+            setTimeout(() => { document.getElementById('addressSavedMsg').style.display = 'none'; }, 3000);
+        } else {
+            alert('Please enter a valid address.');
+        }
+    }
+
+    // Pre-fill if already saved
+    document.addEventListener("DOMContentLoaded", function() {
+        const savedAddress = localStorage.getItem('userAddress');
+        if(savedAddress) {
+            document.getElementById('deliveryAddress').value = savedAddress;
+        }
+    });
+    </script>
 
     <footer>
  <div class="footer-content">

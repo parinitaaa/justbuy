@@ -20,25 +20,61 @@
 
     <!-- Login Form -->
     <div id="login" class="card">
-        <form action="home.html">
-            <input type="email" placeholder="Email" required>
-            <input type="tel" placeholder="Phone Number" required>
-            <input type="password" placeholder="Password" required>
+        <form id="loginFormAlt">
+            <input type="email" id="loginEmailAlt" placeholder="Email" required>
+            <input type="tel" id="loginPhoneAlt" placeholder="Phone Number" required>
+            <input type="password" id="loginPasswordAlt" placeholder="Password" required>
             <input type="submit" value="Login">
         </form>
     </div>
 
     <!-- Signup Form -->
     <div id="signup" class="card">
-        <form action="index.html">
-            <input type="text" placeholder="Full Name" required>
-            <input type="email" placeholder="Email" required>
-            <input type="tel" placeholder="Phone Number" required>
-            <input type="password" placeholder="Password" required>
+        <form id="signupFormAlt">
+            <input type="text" id="signupNameAlt" placeholder="Full Name" required>
+            <input type="email" id="signupEmailAlt" placeholder="Email" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Please enter a valid Gmail address (e.g., example@gmail.com)" required>
+            <input type="tel" id="signupPhoneAlt" placeholder="Phone Number" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Please enter a valid 10-digit phone number" required>
+            <input type="password" id="signupPasswordAlt" placeholder="Password" required>
             <input type="submit" value="Register">
         </form>
     </div>
 </div>
+
+<script>
+    document.getElementById('signupFormAlt').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('signupEmailAlt').value;
+        const phone = document.getElementById('signupPhoneAlt').value;
+        const password = document.getElementById('signupPasswordAlt').value;
+        const name = document.getElementById('signupNameAlt').value;
+        
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userPhone', phone);
+        localStorage.setItem('userPassword', password);
+        localStorage.setItem('userName', name);
+        
+        alert('Registration successful! Please login.');
+        document.querySelector('.tabs a[href="#login"]').click();
+    });
+
+    document.getElementById('loginFormAlt').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const loginEmail = document.getElementById('loginEmailAlt').value;
+        const loginPhone = document.getElementById('loginPhoneAlt').value;
+        const loginPassword = document.getElementById('loginPasswordAlt').value;
+        
+        const storedEmail = localStorage.getItem('userEmail');
+        const storedPhone = localStorage.getItem('userPhone');
+        const storedPassword = localStorage.getItem('userPassword');
+        
+        if (loginEmail === storedEmail && loginPhone === storedPhone && loginPassword === storedPassword) {
+            localStorage.setItem('sessionActive', 'true');
+            window.location.href = 'home.html';
+        } else {
+            alert('Invalid credentials!');
+        }
+    });
+</script>
 
 </body>
 </html>

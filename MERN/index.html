@@ -2,9 +2,8 @@
 <html lang="en">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
     <title>JustBuy | Login</title>
-    <script src="events.js"></script>
     <script src="events.js"></script>
 
 </head>
@@ -22,25 +21,60 @@
 
         <!-- Login -->
         <div id="login" class="form-card">
-            <form action="home.html">
-                <input type="text" placeholder="Email or Phone Number" required>
-                <input type="password" placeholder="Password" required>
+            <form id="loginForm">
+                <input type="text" id="loginId" placeholder="Email or Phone Number" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
                 <input type="submit" value="Login">
             </form>
         </div>
 
         <!-- Signup -->
         <div id="signup" class="form-card">
-            <form action="index.html">
-                <input type="text" placeholder="Full Name" required>
-                <input type="email" placeholder="Email" required>
-                <input type="tel" placeholder="Phone Number" required>
-                <input type="password" placeholder="Password" required>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required>
+                <input type="email" id="signupEmail" placeholder="Email" pattern="[a-zA-Z0-9._%+\-]+@gmail\.com" title="Please enter a valid Gmail address (e.g., example@gmail.com)" required>
+                <input type="tel" id="signupPhone" placeholder="Phone Number" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Please enter a valid 10-digit phone number" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
                 <input type="submit" value="Register">
             </form>
         </div>
     </div>
 </div>
+
+<script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('signupEmail').value;
+        const phone = document.getElementById('signupPhone').value;
+        const password = document.getElementById('signupPassword').value;
+        const name = document.getElementById('signupName').value;
+        
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userPhone', phone);
+        localStorage.setItem('userPassword', password);
+        localStorage.setItem('userName', name);
+        
+        alert('Registration successful! Please login.');
+        document.querySelector('.tab-buttons a[href="#login"]').click();
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const loginId = document.getElementById('loginId').value;
+        const loginPassword = document.getElementById('loginPassword').value;
+        
+        const storedEmail = localStorage.getItem('userEmail');
+        const storedPhone = localStorage.getItem('userPhone');
+        const storedPassword = localStorage.getItem('userPassword');
+        
+        if ((loginId === storedEmail || loginId === storedPhone) && loginPassword === storedPassword) {
+            localStorage.setItem('sessionActive', 'true');
+            window.location.href = 'home.html';
+        } else {
+            alert('Invalid credentials!');
+        }
+    });
+</script>
 
 </body>
 </html>
